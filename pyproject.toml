@@ -52,8 +52,9 @@ dialectica-kahneman-solomon = "dialectica_kahneman_solomon.cli:main"
 dialectica-kahneman-solomon-mcp = "dialectica_kahneman_solomon.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/dialectica-kahneman-solomon"
-Repository = "https://github.com/skupriienko/dialectica-kahneman-solomon.git"
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/dialectica-kahneman-solomon"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
 Issues = "https://github.com/skupriienko/dialectica-kahneman-solomon/issues"
 
 [tool.setuptools.packages.find]
