@@ -1,4 +1,4 @@
-"""CLI entrypoint for dialectica-kahneman-solomon."""
+"""CLI entrypoint for dialectica."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .engine import (
     synthesize_dialectica,
 )
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def _run_selftest() -> dict[str, Any]:
@@ -43,7 +43,7 @@ def _run_selftest() -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     """Run the Dialectica-Kahneman-Solomon CLI."""
     parser = argparse.ArgumentParser(
-        prog="dialectica-kahneman-solomon",
+        prog="dialectica",
         description="Dialectica/CBT, Kahneman Filter, Solomon's Illeism Mirror & Popper's Falsifier",
     )
     sub = parser.add_subparsers(dest="command", required=True)
@@ -92,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(st, indent=2))
         return 0 if st["ok"] else 1
     if args.command == "version":
-        payload = {"name": "dialectica-kahneman-solomon", "version": VERSION, "license": "Apache-2.0"}
+        payload = {"name": "dialectica", "version": VERSION, "license": "Apache-2.0"}
         print(json.dumps(payload, indent=2))
         return 0
     return 1

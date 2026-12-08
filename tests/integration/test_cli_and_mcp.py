@@ -5,8 +5,8 @@ from __future__ import annotations
 import io
 import json
 
-from dialectica_kahneman_solomon.cli import main as cli_main
-from dialectica_kahneman_solomon.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from dialectica.cli import main as cli_main
+from dialectica.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_end_to_end(capsys: object) -> None:

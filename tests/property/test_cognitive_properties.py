@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dialectica_kahneman_solomon import (
+from dialectica import (
     compile_popper_falsifier,
     reframe_solomon_illeism,
     scan_kahneman_biases,

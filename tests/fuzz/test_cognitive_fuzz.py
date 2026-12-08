@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import random
 
-from dialectica_kahneman_solomon import (
+from dialectica import (
     compile_popper_falsifier,
     reframe_solomon_illeism,
     scan_kahneman_biases,
     synthesize_dialectica,
 )
-from dialectica_kahneman_solomon.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
+from dialectica.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
 
 
 def test_fuzz_cognitive_engines_never_raise() -> None:

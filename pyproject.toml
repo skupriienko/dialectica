@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dialectica-kahneman-solomon"
-version = "1.0.0"
-description = "Zero-dependency Hegelian Dialectica & CBT Distortion Deconstructor, Kahneman System-1 Bias Filter, Solomon's Illeism Mirror & Popper's Falsifier"
+name = "dialectica"
+version = "1.0.1"
+description = "Break confirmation bias and untestable claims in engineering decisions using Hegelian thesis/antithesis synthesis, Kahneman System-1 bias detection, Solomon third-person illeism, and Popperian falsifiers."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -48,20 +48,20 @@ dev = [
 ]
 
 [project.scripts]
-dialectica-kahneman-solomon = "dialectica_kahneman_solomon.cli:main"
-dialectica-kahneman-solomon-mcp = "dialectica_kahneman_solomon.mcp_server:main"
+dialectica = "dialectica.cli:main"
+dialectica-mcp = "dialectica.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/dialectica-kahneman-solomon"
+Repository = "https://github.com/skupriienko/dialectica"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/dialectica-kahneman-solomon/issues"
+Issues = "https://github.com/skupriienko/dialectica/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-dialectica_kahneman_solomon = ["py.typed"]
+dialectica = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -84,3 +84,7 @@ python_version = "3.11"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/dialectica"]
+tests_dir = ["tests"]

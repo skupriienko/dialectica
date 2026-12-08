@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from dialectica_kahneman_solomon import (
+from dialectica import (
     compile_popper_falsifier,
     scan_kahneman_biases,
     synthesize_dialectica,

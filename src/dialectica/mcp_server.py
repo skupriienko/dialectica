@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for dialectica-kahneman-solomon."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for dialectica."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from .engine import (
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB stdio frame guard
-SERVER_NAME = "dialectica-kahneman-solomon"
-SERVER_VERSION = "1.0.0"
+SERVER_NAME = "dialectica"
+SERVER_VERSION = "1.0.1"
 
 _TOOLS: list[dict[str, Any]] = [
     {
@@ -197,7 +197,7 @@ def serve_stdio(stdin: BinaryIO | None = None, stdout: BinaryIO | None = None) -
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entrypoint for dialectica-kahneman-solomon-mcp."""
+    """Entrypoint for dialectica-mcp."""
     _ = argv
     return serve_stdio()
 
