@@ -16,7 +16,7 @@ from .engine import (
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB stdio frame guard
 SERVER_NAME = "dialectica"
-SERVER_VERSION = "1.0.1"
+SERVER_VERSION = "1.0.2"
 
 _TOOLS: list[dict[str, Any]] = [
     {

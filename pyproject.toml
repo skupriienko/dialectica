@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=84.2.1"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "dialectica"
-version = "1.0.1"
+version = "1.0.2"
 description = "Break confirmation bias and untestable claims in engineering decisions using Hegelian thesis/antithesis synthesis, Kahneman System-1 bias detection, Solomon third-person illeism, and Popperian falsifiers."
 readme = "README.md"
 authors = [
@@ -40,11 +40,11 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=9.2.0",
-  "pytest-cov>=7.1.0",
-  "ruff>=0.17.6",
-  "mypy>=2.4.1",
-  "build>=1.6.1"
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.11.0",
+  "mypy>=1.14.0",
+  "build>=1.2.0"
 ]
 
 [project.scripts]
