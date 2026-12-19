@@ -22,12 +22,7 @@ def _run_selftest() -> dict[str, Any]:
     k = scan_kahneman_biases("We already spent $50k so we cannot stop")
     s = reframe_solomon_illeism("I am worried about my release", observer_name="Alex")
     p = compile_popper_falsifier("Caching reduces p99 latency by 40% under 1000 RPS")
-    all_ok = (
-        len(d.distortions) >= 1
-        and k.system1_risk_score > 0
-        and s.pronoun_shifts >= 2
-        and p.falsifiable is True
-    )
+    all_ok = len(d.distortions) >= 1 and k.system1_risk_score > 0 and s.pronoun_shifts >= 2 and p.falsifiable is True
     return {
         "ok": all_ok,
         "checks": {

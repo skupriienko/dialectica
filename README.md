@@ -16,6 +16,7 @@ pip install -e . --no-build-isolation --no-deps
 
 ```python
 """Quickstart example for dialectica."""
+
 from dialectica import (
     compile_popper_falsifier,
     reframe_solomon_illeism,
