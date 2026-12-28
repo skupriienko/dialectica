@@ -2,6 +2,11 @@
 
 ![Version](https://img.shields.io/badge/version-1.0.1-blue.svg) [![CI](https://github.com/skupriienko/dialectica/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/dialectica/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
+
+`dialectica` is a deterministic, zero-runtime-dependency local verification engine with CLI and stdio MCP interfaces.
+
+## The Problem: System-1 Bias & Unfalsifiable Claims
+
 High-stakes engineering and product proposals often fail due to System-1 confirmation bias, first-person framing lock-in, and unfalsifiable claims. `dialectica` applies Hegelian thesis/antithesis synthesis, Kahneman bias scanning, Solomon third-person illeism reframing, and Popperian falsifier compilation.
 
 ## Installation
@@ -10,7 +15,10 @@ High-stakes engineering and product proposals often fail due to System-1 confirm
 pip install -e . --no-build-isolation --no-deps
 ```
 
-## Verified Quickstart
+## Quickstart
+
+See below for `dialectica` details and runnable verification examples.
+
 
 ### Python API (`examples/quickstart.py`)
 
@@ -86,6 +94,18 @@ Full technical specification: [docs/spec.md](docs/spec.md)
 ```bash
 pytest -q
 ```
+
+## Competitive Comparison Matrix
+
+
+| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `dialectica` |
+| :--- | :--- | :--- | :--- |
+| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
+| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
+| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
+| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
+| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+
 
 ## When NOT to Use
 
