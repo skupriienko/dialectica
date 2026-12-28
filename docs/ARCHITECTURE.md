@@ -1,90 +1,112 @@
-# `dialectica` Architecture
+# dialectica — Architecture
 
-## Overview
+## 1. Architectural Overview
 
-`dialectica` is a deterministic, local-first engineering tool designed to run offline with zero mandatory runtime dependencies. It separates its public CLI / Python SDK / stdio MCP interface from pure evaluation logic so outputs remain reproducible in CI/CD pipelines, interactive agent harnesses, and air-gapped environments.
+`dialectica` (`v1.0.2`) is a zero-runtime-dependency, deterministic cognitive-debiasing and dialectical synthesis engine built solely on Python 3.11+ standard library modules (`dependencies = []`). It operationalizes four structured reasoning lenses—**Hegelian thesis/antithesis synthesis**, **Kahneman System-1 bias scanning**, **Solomon third-person illeism reframing**, and **Popperian falsifier compilation**—behind a typed Python API, CLI (`dialectica`), and stdio JSON-RPC 2.0 MCP server (`dialectica-mcp`).
 
-## System Context & Dual-Plane Pipeline
+Every operation executes locally with zero network calls, zero LLM API keys, and zero persistent database state, making it suitable for CI gates, ADR pre-reviews, and agent self-critique loops.
+
+## 2. Processing Pipeline Diagram
 
 ```text
-  Caller (CLI | Python SDK | Stdio MCP JSON-RPC 2.0)
-                          |
-                          v
-  +--------------------------------------------------+
-  |               Input Validation Layer              |
-  |  (schema checks, bounds, safe path confinement)   |
-  +-------------------------+------------------------+
-                            |
-                            v
-  +--------------------------------------------------+
-  |              Deterministic Core Engine            |
-  |   (pure functions, repeatable scoring / gating)   |
-  +-------------------------+------------------------+
-                            |
-            +---------------+---------------+
-            v                               v
-   [Structured JSON / Exit Code]   [Human Markdown Report]
++-----------------------------------------------------------------------------+
+|                        dialectica (Python 3.11+ stdlib)                     |
+|                                                                             |
+|  Raw Claim / Thesis & Antithesis / First-Person Engineering Note            |
+|                                     |                                       |
+|                                     v                                       |
+|  [models.py]  Typed Inputs & Result Dataclasses                             |
+|               (DialecticaResult, KahnemanScanResult, SolomonMirrorResult,   |
+|                PopperFalsifierResult, BiasFinding)                          |
+|                                     |                                       |
+|         +---------------------------+---------------------------+           |
+|         v                           v                           v           |
+|  [engine.py]                 [engine.py]                 [engine.py]        |
+|  scan_kahneman_biases()      reframe_solomon_illeism()   compile_popper_    |
+|  - Confirmation / absolute   - Shifts 1st->3rd person    falsifier()        |
+|  - system1_risk_score        - Counts pronoun_shifts     - Testable metric  |
+|                                                            & threshold check|
+|         |                           |                           |           |
+|         +---------------------------+---------------------------+           |
+|                                     v                                       |
+|  [engine.py]  synthesize_dialectica(thesis, antithesis)                     |
+|               -> balanced_score & integrated synthesis                      |
+|                                     |                                       |
+|         +---------------------------+---------------------------+           |
+|         v                                                       v           |
+|  [cli.py]  dialectica | kahneman | solomon |             [mcp_server.py]    |
+|            popper | selftest | version                    stdio JSON-RPC    |
++-----------------------------------------------------------------------------+
 ```
 
-## Module Responsibilities
+## 3. Source Module Map (`src/dialectica/`)
 
-| Layer | Responsibility | Invariant |
+| Module | Primary Responsibility | Key Contracts / Guarantees |
 | :--- | :--- | :--- |
-| CLI Entrypoint | Argument parsing, exit codes, `--json` output | Deterministic exit `0` (pass) / non-zero (fail) |
-| Python Public API | Typed immutable inputs & structured result objects | Pure functions with no hidden network calls |
-| Core Engine | Domain-specific analysis, gating, or scoring | Reproducible results for identical inputs |
-| MCP Server (where enabled) | Bounded stdio JSON-RPC 2.0 tool exposure | `shell=False`, no ambient remote egress |
+| `__init__.py` | Public Python SDK exports | Typed (`py.typed`), clean public surface |
+| `models.py` | Dataclasses for scan, reframe, falsifier, and synthesis results | JSON-serializable structured outputs |
+| `engine.py` | `synthesize_dialectica`, `scan_kahneman_biases`, `reframe_solomon_illeism`, `compile_popper_falsifier` | Pure deterministic functions; zero side effects |
+| `cli.py` | CLI entrypoint (`dialectica`) | `dialectica`, `kahneman`, `solomon`, `popper`, `selftest`, `version` |
+| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`dialectica-mcp`) | Bounded stdio framing; no stdout log leakage |
 
-## Design Invariants
+## 4. The Four Reasoning Lenses
 
-1. **Zero-Egress Default:** All checks run locally without uploading user payloads to external SaaS APIs.
-2. **Fail-Closed Validation:** Malformed or incomplete inputs emit explicit diagnostic messages and non-zero exit codes rather than silent passes.
-3. **Deterministic Serialization:** JSON outputs are stable and diff-friendly for automated regression suites.
-4. **Minimal Dependency Surface:** Relying on the standard library eliminates transitive supply-chain churn and keeps cold-start latency negligible.
-5. **Clear Scope Boundaries:** Non-goals and alternatives are documented explicitly in `README.md` under `When NOT to Use`.
+1. **Kahneman System-1 Bias Scanner (`scan_kahneman_biases`)**: Detects absolutist phrasing (`always`, `everyone knows`), overconfidence, and framing shortcuts, producing a `system1_risk_score` and typed `BiasFinding` entries.
+2. **Solomon Third-Person Illeism (`reframe_solomon_illeism`)**: Applies psychological distancing (Solomon's Paradox) by shifting first-person pronouns to an explicit `observer_name`, reporting `pronoun_shifts`.
+3. **Popperian Falsifier Compiler (`compile_popper_falsifier`)**: Audits claims for measurable thresholds and conditions under which they could be refuted (`falsifiable: bool`).
+4. **Hegelian Synthesis (`synthesize_dialectica`)**: Combines opposing `thesis` and `antithesis` statements into a balanced synthesis with a deterministic `balanced_score`.
 
-## Data Flow & Error Handling
+## 5. Core Design Invariants
 
-1. **Ingest:** Accept structured CLI flags, file paths, or JSON payloads from caller or MCP client.
-2. **Validate:** Reject invalid types, out-of-range thresholds, or unsafe paths before running domain logic.
-3. **Evaluate:** Execute deterministic rules/heuristics and record per-check pass/fail evidence.
-4. **Emit:** Return structured JSON for automation or concise Markdown/text for human review.
+1. **Zero Runtime Dependencies**: `pyproject.toml` declares `dependencies = []` — runs on Python 3.11+ stdlib alone.
+2. **Strict Typing & Security Linting**: Configured with `mypy --strict`, `ruff` (including `S` bandit rules), and `mutmut` on `src/dialectica`.
+3. **Deterministic Outputs**: Identical text inputs always yield identical findings, pronoun-shift counts, and scores.
+4. **Local-Only Privacy**: Sensitive internal post-mortems and engineering disputes never leave the local machine.
 
-## AIAG-VDA Style FMEA Table
+## 6. AIAG-VDA FMEA (Failure Mode and Effects Analysis)
 
-| Failure Mode | Potential Effect | Severity | Cause | Occurrence | Detection | Mitigation |
-| :--- | :--- | :---: | :--- | :---: | :--- | :--- |
-| Malformed input payload | Runtime crash or ambiguous result | 6 | Unvalidated user/agent JSON | 4 | Input schema guard | Fail closed with actionable error message |
-| Nondeterministic output | Flaky CI/CD gates | 7 | Unsorted sets or clock/random drift | 3 | Snapshot/repeatability tests | Sort keys/outputs; avoid hidden randomness |
-| Over-scoped automation | Unwanted side effects on repo | 8 | Missing dry-run / read-only boundary | 2 | Automated test suite | Keep core pure and side-effect free |
-| Silent false negative | Defect escapes pre-flight gate | 8 | Weak threshold or skipped rule | 3 | Negative-case unit tests | Assert explicit failure cases in tests |
-| External dependency outage | Tool unusable offline | 5 | Network-bound library calls | 2 | Offline execution check | Zero runtime network dependencies |
+| ID | Failure Mode | Potential Effect | S | O | D | RPN | Mitigation & Control |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| F1 | Metaphorical absolutism in prose | Minor false-positive `BiasFinding` | 3 | 3 | 2 | 18 | Risk score weighted; meant for review prompts, not blind blocking |
+| F2 | First-person pronoun inside quoted text | Unintended shift inside verbatim quote | 4 | 3 | 2 | 24 | Documented lexical reframing scope in `reframe_solomon_illeism` |
+| F3 | Claim without numeric/verifiable criteria | Correctly flagged `falsifiable=False` | 5 | 2 | 1 | 10 | Explicit falsifier feedback prompts concrete metrics |
+| F4 | Empty thesis or antithesis string | Degenerate synthesis output | 4 | 2 | 1 | 8 | Typed input validation in `engine.py` |
+| F5 | Clinical misuse for mental health | Inappropriate reliance outside scope | 9 | 1 | 2 | 18 | Explicit non-goal under `When NOT to Use` |
+| F6 | Mistaking falsifier check for load testing | Unverified performance claim shipped | 7 | 2 | 2 | 28 | Explicit non-goal: does not replace empirical telemetry |
 
-## Verification & Quality Gates
+## 7. CLI & MCP Integration Surface
 
-- Unit and integration tests executed locally via `pytest`.
-- Static linting and formatting checks via `ruff check .` / `ruff format --check .`.
-- Strict documentation and contract checks verified via CI drift gates.
-- End-to-end CLI smoke test confirming deterministic exit codes and clean JSON output.
+- **Bias Check**: `dialectica kahneman --help` scans proposals for System-1 framing risks.
+- **Third-Person Reframe**: `dialectica solomon --help` applies psychological distancing with a named observer.
+- **Falsifier Audit**: `dialectica popper --help` checks whether claims are empirically refutable.
+- **Synthesis**: `dialectica dialectica --help` balances competing thesis/antithesis positions.
+- **Health Check**: `dialectica selftest` verifies runtime integrity.
+- **Agent Integration**: Configure `dialectica-mcp` in stdio MCP clients to let agents self-check proposals for confirmation bias.
 
-## Operational Notes
+## 8. Verification & Quality Gates
 
-- Intended for local developer workstations, CI/CD runners, and stdio MCP agent clients.
-- Requires no background daemon, external database, or cloud account to execute core workflows.
-- When scaling to multi-tenant distributed telemetry or live production traffic switching, pair `dialectica` with dedicated infrastructure services rather than stretching a local-first gate.
+- **Test Suite**: `pytest -v --strict-markers`
+- **Lint & Security**: `ruff check` (`E`, `F`, `W`, `I`, `UP`, `B`, `SIM`, `S`)
+- **Strict Typing**: `mypy --strict`
+- **Mutation Testing**: `mutmut` targeting `src/dialectica`
+- **Runnable Example**: `python examples/quickstart.py`
+- **Related Docs**: `docs/spec.md`, `docs/COMPETITIVE_RESEARCH.md`
 
-## Security & Threat Model
+## 9. Scope Boundaries
 
-- **Path Confinement:** File inputs are validated against explicit caller-supplied paths without shell interpolation.
-- **No Ambient Network Calls:** Core evaluation executes offline with zero outbound telemetry or hidden API requests.
-- **Bounded Resource Usage:** Deterministic single-pass algorithms prevent unbounded memory or CPU spikes.
-- **Safe Subprocess Handling:** Where optional workers exist, invocations use `shell=False` and structured JSON-over-stdio.
+`dialectica` is a **deterministic reasoning-hygiene tool**. It is not a clinical mental-health tool, not a formal Dung/ASPIC+ theorem prover, and not a substitute for empirical load testing or production telemetry.
 
-## Compatibility & Runtime Matrix
+## 10. Glossary
 
-| Environment | Support | Notes |
-| :--- | :--- | :--- |
-| Python 3.10+ / 3.11+ | Primary | Standard library only for core execution |
-| Linux / macOS / Windows | Supported | Pure Python CLI and stdio MCP protocol |
-| CI/CD (GitHub Actions / GitLab) | Supported | Deterministic exit codes and `--json` output |
-| Air-gapped / Offline | Supported | Zero runtime network dependencies |
+- **System-1 Bias**: Fast, intuitive cognitive shortcuts prone to confirmation bias and overconfidence.
+- **Illeism**: Referring to oneself in the third person to create psychological distance (Solomon's Paradox).
+- **Falsifiability**: Popperian criterion requiring a claim to specify observable conditions that could refute it.
+- **Thesis / Antithesis / Synthesis**: Hegelian triad balancing competing engineering imperatives.
+
+*Verified for `dialectica` `v1.0.2` (`Apache-2.0`).*
+
+## 11. Operational Notes
+
+- Run `python examples/quickstart.py` to verify all four lenses end to end.
+- Use `dialectica --help` for full CLI flags and JSON output formatting.
+- Pair with formal Dung/ASPIC+ solvers when extension semantics over large attack graphs are needed.

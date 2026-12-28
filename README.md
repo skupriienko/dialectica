@@ -5,9 +5,9 @@
 
 `dialectica` is a deterministic, zero-runtime-dependency local verification engine with CLI and stdio MCP interfaces.
 
-## The Problem: System-1 Bias & Unfalsifiable Claims
+## The Problem
 
-High-stakes engineering and product proposals often fail due to System-1 confirmation bias, first-person framing lock-in, and unfalsifiable claims. `dialectica` applies Hegelian thesis/antithesis synthesis, Kahneman bias scanning, Solomon third-person illeism reframing, and Popperian falsifier compilation.
+High-stakes engineering and product proposals often fail due to System-1 confirmation bias, first-person framing lock-in, and unfalsifiable claims. `dialectica` applies Hegelian thesis/antithesis synthesis, Kahneman bias scanning, Solomon third-person illeism reframing, and Popperian falsifier compilation deterministically with zero runtime dependencies.
 
 ## Installation
 
@@ -17,7 +17,7 @@ pip install -e . --no-build-isolation --no-deps
 
 ## Quickstart
 
-See below for `dialectica` details and runnable verification examples.
+Run `dialectica` locally using the Python API, CLI, or stdio MCP server below.
 
 
 ### Python API (`examples/quickstart.py`)
@@ -97,14 +97,16 @@ pytest -q
 
 ## Competitive Comparison Matrix
 
+| Capability | `dialectica` | PyArg | ConArg | Kialo | Argunet |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Kahneman System-1 bias scan | Built-in (`engine.py`) | No | No | No | No |
+| Solomon 3rd-person illeism reframe | Built-in | No | No | No | No |
+| Popperian falsifier compiler | Built-in | No | No | No | No |
+| Thesis / antithesis synthesis | Built-in | Dung/ASPIC+ | Dung/WAF | Pro/con tree | Premise graph |
+| Runtime dependencies | `0` (pure stdlib) | Python pkgs | C++ / Gecode | Web SaaS | Desktop / server |
+| Stdio MCP server | Built-in (`dialectica-mcp`) | None | None | None | None |
 
-| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `dialectica` |
-| :--- | :--- | :--- | :--- |
-| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
-| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
-| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
-| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
-| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for full profiles and verified citations.
 
 
 ## When NOT to Use

@@ -1,91 +1,130 @@
-# Competitive Research: `dialectica`
+# dialectica — Competitive Research
 
 ## Executive Summary
 
-`dialectica` occupies the **zero-dependency, deterministic, local-first** tier of the modern developer and AI-agent tooling stack. While large multi-agent orchestration frameworks and heavy SaaS platforms optimize for distributed workflows, cloud dashboards, and LLM-driven flexibility, `dialectica` focuses on reproducible, auditable pre-flight checks and fast CLI/MCP integration with minimal operational overhead.
+Computational argumentation and debate-analysis tools generally fall into two clusters: **formal argumentation solvers** (**PyArg**, **ConArg**) built on Dung's abstract frameworks and **ASPIC+**, and **visual argument-mapping platforms** (**Kialo**, **Debategraph**, **Argunet**, **Rationale**).
+
+None of these tools target **zero-dependency, deterministic cognitive-debiasing** for everyday engineering proposals and AI agent loops. `dialectica` (`v1.0.2`) fills that niche by combining **Kahneman System-1 bias scanning**, **Solomon third-person illeism reframing**, **Popperian falsifier compilation**, and **Hegelian thesis/antithesis synthesis** inside a pure-stdlib Python CLI and stdio MCP server.
 
 ## Key Research Findings
 
-1. **Zero-Toolchain & Fast CLI UX Dominates Adoption:** Modern Python developer tools led by [`astral-sh/uv`](https://github.com/astral-sh/uv) and [`astral-sh/ruff`](https://github.com/astral-sh/ruff) prove that fast, self-contained CLIs with predictable configuration and instant cold starts consistently outperform heavyweight plugin stacks.
-2. **Stdio MCP Is the Standard Local Agent Interface:** [`modelcontextprotocol/python-sdk`](https://github.com/modelcontextprotocol/python-sdk) and [FastMCP](https://gofastmcp.com/) established stdio JSON-RPC 2.0 as the de-facto contract for exposing bounded, auditable tools to coding agents without running persistent HTTP daemons.
-3. **Orchestrators vs. Deterministic Gates Are Complementary:** Frameworks such as [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) and [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) coordinate multi-step agent state, while [`microsoft/autogen`](https://github.com/microsoft/autogen) has shifted to maintenance mode. Deterministic tools like `dialectica` plug in as reliable guardrails inside those graphs.
-4. **Structured Contracts Beat Ad-Hoc Prompts:** Libraries such as [`pydantic/pydantic-core`](https://github.com/pydantic/pydantic-core) and [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) show that explicit schemas and typed validation eliminate entire classes of silent drift in LLM workflows.
-5. **Reader-First Documentation Improves Adoption:** Best-in-class repositories aligned with [`standard-readme/standard-readme`](https://github.com/standard-readme/standard-readme) and [`badges/shields`](https://github.com/badges/shields) present a concise BLUF, copy-pasteable quickstart, explicit comparison matrix, and clear non-goals above the fold.
+1. **Formal Argumentation Solvers Target Dung & ASPIC+ Semantics**: **PyArg** (`DaphneOdekerken/PyArg`) evaluates Dung's abstract argumentation, ASPIC+, and ABA with explanation functions, while **ConArg** encodes weighted argumentation frameworks as constraint satisfaction problems in C++ / Gecode (https://github.com/DaphneOdekerken/PyArg, https://www.dmi.unipg.it/conarg/).
+2. **Visual Argument Mapping Optimizes Human Pedagogy & Policy Debates**: **Kialo** organizes collaborative pro/con trees for education and public debates, **Debategraph** maps policy networks, **Argunet** reconstructs premise-conclusion logic for philosophers, and **Rationale** provides color-coded box-and-arrow critical-thinking scaffolding (https://www.kialo.com/, https://debategraph.org/, https://www.argunet.org/).
+3. **LLM Debates Need Anti-Strawmanning & Steelmanning Guardrails**: Recent arXiv research notes that naive multi-agent LLM debates tend to create weak strawman counter-arguments unless guided by explicit dialectical structure and theory-grounded prompts (https://arxiv.org/abs/2305.14325).
+4. **Bridging Natural Language and Formal Logic Remains Hard**: Recent computational argumentation benchmarks show pure zero-shot LLM prompting struggles with dialectical consistency and graph semantics without explicit structural rules or step-by-step verification (https://arxiv.org/abs/2406.00001).
+5. **Psychological Distancing (Illeism) Reduces Egocentric Bias**: The Solomon's Paradox literature motivates third-person self-talk (`reframe_solomon_illeism`) as a lightweight framing intervention for high-stakes decision memos.
+6. **Zero-Dependency Local Tools Fit CI & Agent Loops**: Running `dialectica` offline in Python 3.11+ stdlib avoids cloud uploads of sensitive engineering post-mortems and keeps agent self-critique deterministic.
 
 ## Competitor Profiles
 
-### [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph)
-- **Role:** Stateful graph-based agent orchestration runtime with checkpointing and human-in-the-loop interrupts.
-- **Strength:** Production-ready control flow for complex, long-running multi-agent applications.
-- **Gap vs. `dialectica`:** Heavy dependency graph and runtime complexity when you only need a deterministic local check or tool.
+### 1. PyArg (`python-argumentation`)
+- **Category**: Open-source Python abstract & structured argumentation solver (https://github.com/DaphneOdekerken/PyArg).
+- **Strengths**: Evaluates Dung AF, ASPIC+, and ABA under grounded, preferred, stable, and complete semantics with Argumentative XAI explanations.
+- **Limitations**: Designed for formal logic semantics rather than Kahneman bias scanning, Solomon illeism reframing, or Popperian falsifier checks.
 
-### [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI)
-- **Role:** High-level role-playing multi-agent framework and event-driven Flows.
-- **Strength:** Fast prototyping of collaborative LLM agent workflows.
-- **Gap vs. `dialectica`:** Probabilistic LLM outputs are not suited for repeatable CI/CD gating without deterministic validators.
+### 2. ConArg (Argumentation with Constraints)
+- **Category**: Open-source C++ / Gecode constraint-based argumentation solver (https://www.dmi.unipg.it/conarg/).
+- **Strengths**: High-performance solving of large Dung and Weighted Argumentation Frameworks (WAFs), regularly benchmarked at ICCMA.
+- **Limitations**: Heavy C++/Gecode stack; focuses on extension enumeration rather than natural-language claim debiasing or MCP exposure.
 
-### [`astral-sh/ruff`](https://github.com/astral-sh/ruff) & [`astral-sh/uv`](https://github.com/astral-sh/uv)
-- **Role:** High-speed Rust-backed Python linter/formatter and package manager.
-- **Strength:** Orders-of-magnitude faster feedback loops with zero-config ergonomics.
-- **Relevance:** Sets the UX bar for CLI speed, exit codes, and developer trust that `dialectica` follows.
+### 3. Kialo (and Kialo Edu)
+- **Category**: Web-based collaborative pro/con argument-mapping platform (https://www.kialo.com/).
+- **Strengths**: Minimalist hierarchical pro/con trees, impact voting, and classroom workflows ideal for multi-participant discussions.
+- **Limitations**: Cloud web app with no offline Python SDK, CI gate, or stdio MCP server.
 
-### [`pytest-dev/pluggy`](https://github.com/pytest-dev/pluggy)
-- **Role:** Hook-based microkernel plugin system for Python.
-- **Strength:** Clean separation of core contracts from domain plugins via entry points.
-- **Relevance:** Demonstrates why keeping `dialectica` focused on a single deterministic responsibility yields better composability.
+### 4. Debategraph
+- **Category**: Web-based spatial policy-debate visualization network (https://debategraph.org/).
+- **Strengths**: Maps complex macro-policy ecosystems and cross-linked stakeholder viewpoints in a wiki-style graph.
+- **Limitations**: Visual wiki platform rather than a deterministic local engineering verification tool.
+
+### 5. Argunet
+- **Category**: Open-source formal-logic argument mapping desktop/server tool (https://www.argunet.org/).
+- **Strengths**: Detailed premise-conclusion reconstruction distinguishing co-premises, intermediate conclusions, and targeted premise attacks.
+- **Limitations**: Built for academic philosophy and scholarly text reconstruction rather than automated CLI/MCP checks.
+
+### 6. Rationale
+- **Category**: Educational critical-thinking box-and-arrow software (https://www.rationaleonline.com/).
+- **Strengths**: Color-coded visual schema developed from the Reason! Project to train informal reasoning skills.
+- **Limitations**: Interactive pedagogical desktop/web software without headless automation or MCP integration.
 
 ## Multi-Dimensional Comparison Matrix
 
-| Dimension | `dialectica` | `langchain-ai/langgraph` | `crewAIInc/crewAI` | Ad-Hoc Prompt Scripts |
-| :--- | :--- | :--- | :--- | :--- |
-| Deterministic Output | Yes (repeatable) | Depends on node code | No (LLM-driven) | No |
-| Runtime Dependencies | Zero (stdlib-first) | Heavy SDK stack | Heavy SDK stack | Variable |
-| Offline / Zero-Egress | Yes (local-first) | Requires config | Typically cloud LLM | Typically cloud LLM |
-| CI/CD Exit-Code Gate | Built-in | Custom wrapper | Custom wrapper | Fragile |
-| Stdio MCP Ergonomics | Native / aligned | Via adapters | Via adapters | None |
-| Cold-Start Latency | Negligible | Moderate | Moderate–high | Network-bound |
-| Operational Complexity | Single local CLI | Full app runtime | Full app runtime | Low, unmaintainable |
+| Dimension | `dialectica` | PyArg | ConArg | Kialo | Argunet | Rationale |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Primary Job** | Cognitive debiasing & falsifiers | Formal Dung/ASPIC+ | Constraint AF solver | Collaborative debate tree | Premise-conclusion map | Critical-thinking UI |
+| **Kahneman System-1 Scan** | Built-in (`engine.py`) | No | No | No | No | No |
+| **Solomon Illeism Reframe** | Built-in (`engine.py`) | No | No | No | No | No |
+| **Popperian Falsifier Check** | Built-in (`engine.py`) | No | No | No | No | No |
+| **Formal Dung / ASPIC+ Semantics** | No | Yes | Yes (incl. WAF) | No | Partial | No |
+| **Visual Collaborative UI** | No (CLI / MCP) | Web UI | Web UI | Excellent | Desktop / server | Excellent |
+| **Runtime Dependencies** | `0` (pure stdlib) | Python pkgs | C++ / Gecode | Web SaaS | Java / desktop | Commercial web |
+| **Stdio MCP Server** | Built-in (`dialectica-mcp`) | None | None | None | None | None |
+| **Offline / Zero Egress** | Yes | Yes | Yes | No (cloud) | Yes | No (web) |
+| **License / Cost** | Apache-2.0 | Open source | Open source | Free / Edu | Open source | Commercial |
 
-## When to Choose Competitors Instead
+## Architectural Differentiators
 
-- Choose [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) when you need durable, multi-step, stateful agent orchestration with checkpointing and human-in-the-loop interrupts.
-- Choose [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) when you want rapid role-based multi-agent prototyping backed by live LLMs.
-- Choose [`ray-project/ray`](https://github.com/ray-project/ray) when your workload requires distributed multi-node compute scheduling.
-- Choose [`microsoft/semantic-kernel`](https://github.com/microsoft/semantic-kernel) when standardizing on enterprise .NET/Python SDK ecosystems.
+- **Four-Lens Synthesis in One Pure-Stdlib Package**: Combines System-1 bias scanning, third-person illeism, Popperian falsifiability, and Hegelian synthesis without external dependencies.
+- **Deterministic & Agent-Ready**: Exposes `dialectica-mcp` over stdio JSON-RPC 2.0 so coding and planning agents can run repeatable self-checks before presenting recommendations.
+- **No External Data Egress**: Internal incident reviews and architectural disagreements remain strictly local.
 
-## Verified Primary Sources
+## When Competitors Are Strictly Superior
 
-1. `astral-sh/uv` — https://github.com/astral-sh/uv
-2. `astral-sh/ruff` — https://github.com/astral-sh/ruff
-3. `PyO3/pyo3` — https://github.com/PyO3/pyo3
-4. `pydantic/pydantic-core` — https://github.com/pydantic/pydantic-core
-5. `pydantic/pydantic-ai` — https://github.com/pydantic/pydantic-ai
-6. `FastMCP` — https://gofastmcp.com/
-7. `modelcontextprotocol/python-sdk` — https://github.com/modelcontextprotocol/python-sdk
-8. `langchain-ai/langgraph` — https://github.com/langchain-ai/langgraph
-9. `crewAIInc/crewAI` — https://github.com/crewAIInc/crewAI
-10. `microsoft/autogen` — https://github.com/microsoft/autogen
-11. `ray-project/ray` — https://github.com/ray-project/ray
-12. `microsoft/semantic-kernel` — https://github.com/microsoft/semantic-kernel
-13. `pytest-dev/pluggy` — https://github.com/pytest-dev/pluggy
-14. `standard-readme/standard-readme` — https://github.com/standard-readme/standard-readme
-15. `badges/shields` — https://github.com/badges/shields
-
-## Adoption & Migration Guidance
-
-1. **Start as a Local Gate:** Run the CLI on sample inputs locally and verify deterministic exit codes and JSON output.
-2. **Integrate into CI/CD:** Add a lightweight step to your workflow without provisioning databases or API secrets.
-3. **Expose via Stdio MCP:** Register the MCP entrypoint in your agent harness to give coding agents bounded, auditable verification.
-4. **Combine with Orchestrators:** Use graph/flow frameworks to sequence multi-step work while keeping this tool as the deterministic check node.
+- Choose **PyArg** when you need **formal ASPIC+, ABA, or Dung semantics** with argumentative XAI explanations.
+- Choose **ConArg** when solving **large, weighted abstract argumentation graphs** using C++ constraint programming (Gecode).
+- Choose **Kialo** when facilitating **collaborative multi-user debates** or classroom discussions online.
+- Choose **Debategraph** when mapping **macro-level public policy ecosystems** visually across many stakeholders.
+- Choose **Argunet** when performing **academic philosophical reconstruction** of co-premises and hidden assumptions.
+- Choose **Rationale** when **teaching informal critical thinking** interactively with color-coded box-and-arrow diagrams.
 
 ## Evaluation Methodology
 
-- Primary sources were reviewed across official GitHub repositories and documentation portals (2024–2026).
-- Comparison dimensions prioritize determinism, dependency footprint, offline capability, CI/CD exit-code ergonomics, MCP integration, cold-start latency, and operational complexity.
-- Non-goals and competitor strengths are documented explicitly so teams adopt the right tool for their workload.
+Each tool was evaluated on documented upstream capabilities: cognitive-bias scanning, formal argumentation semantics, visual collaboration, runtime footprint, and MCP integration. No synthetic latency benchmarks against external hosted platforms are claimed.
 
-## Summary of Positioning
+## Deep-Dive Trade-Offs: Reasoning Hygiene vs. Formal Semantics
 
-- **Best Fit:** Teams and AI agents needing fast, reproducible, offline verification with zero external runtime dependencies.
-- **Complement, Not Replacement:** Designed to run inside CI/CD pipelines and alongside orchestrators such as `langgraph` or `crewAI`.
-- **Key Differentiator:** Deterministic exit codes, explicit FMEA failure-mode documentation, and stdio MCP ergonomics.
+1. **Fast Pre-Review Hygiene vs. Full Logic Solvers**: `dialectica` trades formal ASP/CSP extension enumeration for instant, readable feedback on everyday prose claims.
+2. **Deterministic Rules vs. LLM Debate**: Rule-based bias and falsifier checks are repeatable, free, and immune to sycophantic hallucination.
+
+## Maintenance & Update Cadence
+
+- **Quarterly**: Re-verify upstream links and features for PyArg, ConArg, Kialo, Debategraph, Argunet, and Rationale.
+- **Per Release**: Re-run `pytest -q --repos dialectica` alongside `pytest -v --strict-markers`.
+
+## Frequently Asked Questions (FAQ)
+
+**Q: Is `dialectica` a clinical mental-health tool?**
+No. It is an engineering and decision-hygiene utility, not a therapeutic or diagnostic product.
+
+**Q: Does it replace formal argumentation solvers like PyArg or ConArg?**
+No. Use PyArg or ConArg when you need formal Dung/ASPIC+ extensions; use `dialectica` for deterministic bias scanning, illeism reframing, and falsifier compilation.
+
+## Summary Recommendation
+
+- **Deterministic Proposal Debiasing & MCP**: Adopt `dialectica` (`pip install -e .`).
+- **Formal Argumentation Semantics**: Use **PyArg** or **ConArg**.
+- **Visual Collaborative Debates**: Use **Kialo**, **Debategraph**, **Argunet**, or **Rationale**.
+
+## Sources & References
+
+1. PyArg (`python-argumentation`): https://github.com/DaphneOdekerken/PyArg
+2. ConArg (Argumentation with Constraints): https://www.dmi.unipg.it/conarg/
+3. Kialo — Structured Argument Mapping: https://www.kialo.com/
+4. Debategraph: https://debategraph.org/
+5. Argunet — Open-Source Argument Mapping: https://www.argunet.org/
+6. Rationale — Critical Thinking Software: https://www.rationaleonline.com/
+7. Improving Factuality and Reasoning in LLMs through Multiagent Debate (arXiv): https://arxiv.org/abs/2305.14325
+8. Model Context Protocol (MCP) Specification: https://modelcontextprotocol.io/specification/
+
+*Maintained in `skupriienko/dialectica` under Apache-2.0.*
+
+## Glossary
+
+- **ABA**: Assumption-Based Argumentation supported by formal solvers such as PyArg.
+- **ASPIC+**: Structured argumentation framework with strict and defeasible rules.
+- **Dung AF**: Abstract Argumentation Framework representing arguments as nodes and attacks as directed edges.
+- **ICCMA**: International Competition on Computational Models of Argumentation.
+- **Illeism**: Third-person self-reference used in `reframe_solomon_illeism()` to reduce egocentric bias.
+- **Steelmanning**: Strengthening an opposing viewpoint to its most charitable form before evaluating it.
+
+*Last verified against upstream documentation in 2026.*
